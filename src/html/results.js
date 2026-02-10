@@ -12,7 +12,27 @@ export function resultsPage() {
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);
   min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px;overflow:hidden}
-.wrap{width:100%;max-width:760px}
+
+/* Main layout: QR on left, results on right */
+.main-layout{display:flex;align-items:flex-start;gap:48px;width:100%;max-width:1100px}
+
+/* QR Panel */
+.qr-panel{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:16px;
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px 24px;
+  min-width:220px;max-width:260px}
+.qr-panel-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--text-2);text-align:center}
+.qr-img-wrap{background:#fff;border-radius:14px;padding:14px;display:inline-block;
+  box-shadow:0 0 40px rgba(99,102,241,.12)}
+.qr-img-wrap img{width:180px;height:180px;display:block}
+.qr-vote-url{font-family:'JetBrains Mono',monospace;font-size:11px;color:#6366f1;
+  text-align:center;word-break:break-all;line-height:1.5;opacity:.85}
+.qr-cta{font-size:13px;font-weight:600;color:var(--text);text-align:center;line-height:1.4}
+.qr-cta span{display:block;font-size:11px;color:var(--text-2);font-weight:400;margin-top:2px}
+.qr-panel.hidden{display:none}
+
+/* Results panel */
+.results-panel{flex:1;min-width:0}
 
 /* Top bar */
 .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
@@ -66,10 +86,35 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);
 
 .loading{text-align:center;color:var(--text-2);font-size:15px;padding:80px 0}
 .error{text-align:center;color:#f87171;font-size:15px;padding:80px 0}
+
+/* QR shimmer animation */
+@keyframes qr-shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.qr-loading{width:180px;height:180px;border-radius:10px;
+  background:linear-gradient(90deg,var(--surface) 25%,var(--border) 50%,var(--surface) 75%);
+  background-size:200% 100%;animation:qr-shimmer 1.5s ease infinite}
+
+/* Responsive */
+@media(max-width:768px){
+  .main-layout{flex-direction:column;align-items:center;gap:24px}
+  .qr-panel{max-width:100%;min-width:0;width:100%;flex-direction:row;padding:16px 20px}
+  .qr-img-wrap img{width:100px;height:100px}
+  .results-panel{width:100%}
+}
 </style>
 </head>
 <body>
-<div class="wrap" id="app"><div class="loading">Wird geladen…</div></div>
+<div class="main-layout" id="root">
+  <!-- QR Panel (left) -->
+  <div class="qr-panel hidden" id="qrPanel">
+    <div class="qr-panel-title">Jetzt abstimmen</div>
+    <div class="qr-img-wrap"><div class="qr-loading" id="qrLoading"></div><img id="qrImg" src="" alt="QR Code" style="display:none"></div>
+    <div class="qr-cta">Scanne den Code<span>oder öffne den Link</span></div>
+    <div class="qr-vote-url" id="qrUrl"></div>
+  </div>
+
+  <!-- Results Panel (right) -->
+  <div class="results-panel" id="app"><div class="loading">Wird geladen…</div></div>
+</div>
 
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -78,12 +123,32 @@ const params = new URLSearchParams(location.search);
 const pollId = params.get('id');
 if (!pollId) { document.getElementById('app').innerHTML = '<div class="error">Keine Poll-ID (?id=…)</div>'; throw ''; }
 
-// Fetch initial data
+// ─── Load QR code ───
+(async () => {
+  try {
+    const qrRes = await fetch('/api/qr/' + pollId);
+    if (qrRes.ok) {
+      const qrData = await qrRes.json();
+      const qrImg = document.getElementById('qrImg');
+      const qrLoading = document.getElementById('qrLoading');
+      const qrUrl = document.getElementById('qrUrl');
+      const qrPanel = document.getElementById('qrPanel');
+
+      qrImg.src = qrData.qr;
+      qrImg.style.display = 'block';
+      qrLoading.style.display = 'none';
+      qrUrl.textContent = qrData.vote_url;
+      qrPanel.classList.remove('hidden');
+    }
+  } catch(e) { /* QR optional, don't break results */ }
+})();
+
+// ─── Load results ───
 const dataRes = await fetch('/api/data/' + pollId);
 if (!dataRes.ok) { document.getElementById('app').innerHTML = '<div class="error">Umfrage nicht gefunden.</div>'; throw ''; }
 
 const poll = await dataRes.json();
-let questions = poll.questions; // [{id, question_text, total_votes, results:[{label,votes,percentage}]}]
+let questions = poll.questions;
 let activeIdx = 0;
 
 // Fetch Supabase config
