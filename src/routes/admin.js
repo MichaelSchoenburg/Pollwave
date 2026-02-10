@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { getAuthClient, getServiceClient } from '../supabase.js';
 import { authMiddleware } from '../auth.js';
-import { qrToDataUri } from '../qr.js';
+import QRCode from 'qrcode';
 
 const admin = new Hono();
 
@@ -203,12 +203,13 @@ admin.get('/api/polls/:id/qr', async (c) => {
   const voteUrl = `${protocol}://${host}/vote/${id}`;
 
   try {
-    const dataUrl = qrToDataUri(voteUrl, {
+    const svgString = await QRCode.toString(voteUrl, {
+      type: 'svg',
       width: 400,
       margin: 2,
-      dark: '#1a1a2e',
-      light: '#ffffff'
+      color: { dark: '#1a1a2e', light: '#ffffff' }
     });
+    const dataUrl = 'data:image/svg+xml;base64,' + btoa(svgString);
     return c.json({ qr: dataUrl, vote_url: voteUrl });
   } catch (e) {
     return c.json({ error: 'QR-Code Generierung fehlgeschlagen' }, 500);

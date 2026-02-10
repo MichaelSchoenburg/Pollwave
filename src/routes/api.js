@@ -1,7 +1,33 @@
 import { Hono } from 'hono';
 import { getServiceClient } from '../supabase.js';
+import QRCode from 'qrcode';
 
 const api = new Hono();
+
+// ─── Public QR code for voting ───
+
+api.get('/api/qr/:pollId', async (c) => {
+  const { pollId } = c.req.param();
+  const protocol = c.req.header('x-forwarded-proto') || new URL(c.req.url).protocol.replace(':', '');
+  const host = c.req.header('host');
+  const voteUrl = `${protocol}://${host}/vote/${pollId}`;
+
+  try {
+    const svgString = await QRCode.toString(voteUrl, {
+      type: 'svg',
+      width: 400,
+      margin: 2,
+      color: { dark: '#1a1a2e', light: '#ffffff' }
+    });
+    const dataUrl = 'data:image/svg+xml;base64,' + btoa(svgString);
+    return c.json({ qr: dataUrl, vote_url: voteUrl }, 200, {
+      'Access-Control-Allow-Origin': '*',
+      'Cache-Control': 'public, max-age=60'
+    });
+  } catch (e) {
+    return c.json({ error: 'QR-Code Generierung fehlgeschlagen' }, 500);
+  }
+});
 
 // ─── Public config (Supabase URL + anon key) ───
 
