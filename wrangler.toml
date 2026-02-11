@@ -7,3 +7,7 @@ compatibility_flags = ["nodejs_compat"]
 # SUPABASE_URL
 # SUPABASE_ANON_KEY
 # SUPABASE_SERVICE_KEY
+
+[assets]
+binding = "ASSETS"
+directory = "./public"

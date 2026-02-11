@@ -5,100 +5,108 @@ export function resultsPage() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pollwave – Ergebnisse</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/favicon.svg">
 <style>
-:root{--bg:#08081a;--surface:#101028;--border:#1e1e40;--text:#eaeaf5;--text-2:#7878a0;--bar-track:#18183a}
+@font-face { font-family: 'Bechtle Pro'; src: url('/fonts/BECHTLEPRO.TTF') format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Bechtle Pro'; src: url('/fonts/BECHTLEPRO-BOLD.TTF') format('truetype'); font-weight: 700; font-style: normal; }
+
+:root {
+  --bg:#F5F7FA; --surface:#FFFFFF; 
+  --text:#075033; --text-2:#597D70; --text-3:#8FA39B;
+  --primary:#23A96A; --accent:#2FFB95; --dark:#075033;
+  --border:#E2E8F0;
+  --shadow: 0 4px 12px rgba(7, 80, 51, 0.08);
+  --bar-track:#F0F2F5;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);
+body{font-family:'Bechtle Pro',sans-serif;background:var(--bg);color:var(--text);
   min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px;overflow:hidden}
 
-/* Main layout: QR on left, results on right */
-.main-layout{display:flex;align-items:flex-start;gap:48px;width:100%;max-width:1100px}
+/* Main layout */
+.main-layout{display:flex;align-items:flex-start;gap:48px;width:100%;max-width:1100px;height:100%}
 
 /* QR Panel */
 .qr-panel{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:16px;
-  background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px 24px;
-  min-width:220px;max-width:260px}
-.qr-panel-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;
-  color:var(--text-2);text-align:center}
-.qr-img-wrap{background:#fff;border-radius:14px;padding:14px;display:inline-block;
-  box-shadow:0 0 40px rgba(99,102,241,.12)}
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px 24px;
+  min-width:260px;max-width:300px;box-shadow:var(--shadow)}
+.qr-panel-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;
+  color:var(--text-2);text-align:center;margin-bottom:8px}
+.qr-img-wrap{background:#fff;border-radius:12px;padding:12px;display:inline-block;
+  border:1px solid var(--border)}
 .qr-img-wrap img{width:180px;height:180px;display:block}
-.qr-vote-url{font-family:'JetBrains Mono',monospace;font-size:11px;color:#6366f1;
-  text-align:center;word-break:break-all;line-height:1.5;opacity:.85}
-.qr-cta{font-size:13px;font-weight:600;color:var(--text);text-align:center;line-height:1.4}
-.qr-cta span{display:block;font-size:11px;color:var(--text-2);font-weight:400;margin-top:2px}
+.qr-vote-url{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--primary);
+  text-align:center;word-break:break-all;line-height:1.5;margin-top:8px}
+.qr-cta{font-size:15px;font-weight:700;color:var(--text);text-align:center;line-height:1.4}
+.qr-cta span{display:block;font-size:12px;color:var(--text-2);font-weight:400;margin-top:4px}
 .qr-panel.hidden{display:none}
 
 /* Results panel */
-.results-panel{flex:1;min-width:0}
+.results-panel{flex:1;min-width:0;display:flex;flex-direction:column}
 
-/* Top bar */
-.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.poll-title{font-size:13px;color:var(--text-2);font-weight:500}
-.live-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(52,211,153,.1);
-  border:1px solid rgba(52,211,153,.2);padding:5px 12px;border-radius:100px;font-size:11px;
-  font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#34d399}
-.live-dot{width:7px;height:7px;background:#34d399;border-radius:50%;animation:blink 1.5s ease infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+/* Top bar with Branding */
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
+.brand-header { display:flex; align-items:center; gap:20px; }
+.app-logo { height:28px; width:auto; }
+.logo-text { font-size:20px; font-weight:800; color:var(--text); letter-spacing:-0.5px; margin-right:20px; }
+.logo-divider { width:1px; height:24px; background:var(--border); }
+.company-logo { height:24px; width:auto; }
+
+.live-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(35,169,106,0.1);
+  border:1px solid rgba(35,169,106,0.2);padding:6px 14px;border-radius:100px;font-size:11px;
+  font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--primary)}
+.live-dot{width:8px;height:8px;background:var(--primary);border-radius:50%;animation:blink 1.5s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
 
 /* Question nav */
-.q-nav{display:flex;gap:6px;margin-bottom:28px;flex-wrap:wrap}
-.q-nav-btn{padding:8px 16px;background:var(--surface);border:1.5px solid var(--border);
-  border-radius:8px;color:var(--text-2);font-family:inherit;font-size:13px;font-weight:600;
-  cursor:pointer}
-.q-nav-btn.active{background:rgba(99,102,241,.15);border-color:#6366f1;color:#818cf8}
-.q-nav-btn:hover{border-color:#6366f1}
+.q-nav{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.q-nav-btn{padding:8px 16px;background:var(--surface);border:1px solid var(--border);
+  border-radius:100px;color:var(--text-2);font-family:inherit;font-size:13px;font-weight:600;
+  cursor:pointer;transition:all .2s}
+.q-nav-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.q-nav-btn:hover:not(.active){border-color:var(--primary);color:var(--primary)}
 
 /* Header */
-.header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:36px}
-.question{font-size:26px;font-weight:800;line-height:1.25;letter-spacing:-.5px;max-width:78%}
+.header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:40px}
+.question{font-size:32px;font-weight:800;line-height:1.2;letter-spacing:-0.5px;max-width:80%;color:var(--text)}
 .vote-counter{text-align:right;flex-shrink:0}
-.vote-num{font-family:'JetBrains Mono',monospace;font-size:34px;font-weight:500;line-height:1}
-.vote-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-2);margin-top:4px}
+.vote-num{font-family:'Bechtle Pro',sans-serif;font-size:40px;font-weight:800;line-height:1;color:var(--primary)}
+.vote-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-3);margin-top:4px}
 
 /* Bars */
-.options{display:flex;flex-direction:column;gap:18px}
+.options{display:flex;flex-direction:column;gap:20px}
 .option-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
-.option-label{font-size:16px;font-weight:600}
-.option-stats{display:flex;align-items:baseline;gap:10px}
-.option-pct{font-family:'JetBrains Mono',monospace;font-size:19px;font-weight:500}
-.option-votes{font-size:12px;color:var(--text-2)}
-.bar-track{width:100%;height:34px;background:var(--bar-track);border-radius:9px;overflow:hidden}
-.bar-fill{height:100%;border-radius:9px;transition:width .6s cubic-bezier(.22,1,.36,1);min-width:0;
-  position:relative}
-.bar-fill::after{content:'';position:absolute;inset:0;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.08));border-radius:9px}
+.option-label{font-size:18px;font-weight:600;color:var(--text)}
+.option-stats{display:flex;align-items:baseline;gap:12px}
+.option-pct{font-size:20px;font-weight:700;color:var(--text)}
+.option-votes{font-size:13px;color:var(--text-3)}
+.bar-track{width:100%;height:40px;background:var(--bar-track);border-radius:8px;overflow:hidden}
+.bar-fill{height:100%;border-radius:8px;transition:width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  min-width:0;position:relative}
 
-/* Colors */
-.opt-0 .bar-fill{background:#6366f1} .opt-0 .option-pct{color:#818cf8}
-.opt-1 .bar-fill{background:#f472b6} .opt-1 .option-pct{color:#f9a8d4}
-.opt-2 .bar-fill{background:#34d399} .opt-2 .option-pct{color:#6ee7b7}
-.opt-3 .bar-fill{background:#fbbf24} .opt-3 .option-pct{color:#fcd34d}
-.opt-4 .bar-fill{background:#f87171} .opt-4 .option-pct{color:#fca5a5}
-.opt-5 .bar-fill{background:#38bdf8} .opt-5 .option-pct{color:#7dd3fc}
-.opt-6 .bar-fill{background:#a78bfa} .opt-6 .option-pct{color:#c4b5fd}
-.opt-7 .bar-fill{background:#fb923c} .opt-7 .option-pct{color:#fdba74}
+/* Colors - Bechtle Cycle */
+.opt-0 .bar-fill{background:var(--dark)}
+.opt-1 .bar-fill{background:var(--primary)}
+.opt-2 .bar-fill{background:var(--accent)}
+.opt-3 .bar-fill{background:var(--text-2)}
+.opt-4 .bar-fill{background:var(--dark)}
+.opt-5 .bar-fill{background:var(--primary)}
 
-@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.015)}100%{transform:scale(1)}}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
 .pulse{animation:pulse .3s ease}
 
 .loading{text-align:center;color:var(--text-2);font-size:15px;padding:80px 0}
-.error{text-align:center;color:#f87171;font-size:15px;padding:80px 0}
+.error{text-align:center;color:#EF4444;font-size:15px;padding:80px 0}
 
-/* QR shimmer animation */
-@keyframes qr-shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
-.qr-loading{width:180px;height:180px;border-radius:10px;
-  background:linear-gradient(90deg,var(--surface) 25%,var(--border) 50%,var(--surface) 75%);
-  background-size:200% 100%;animation:qr-shimmer 1.5s ease infinite}
+/* Footer Credit */
+.footer-credit{text-align:center;margin-top:40px;font-size:12px;color:var(--text-3);opacity:0.75;width:100%}
 
 /* Responsive */
 @media(max-width:768px){
-  .main-layout{flex-direction:column;align-items:center;gap:24px}
-  .qr-panel{max-width:100%;min-width:0;width:100%;flex-direction:row;padding:16px 20px}
+  .main-layout{flex-direction:column;align-items:center;gap:32px;padding-bottom:40px}
+  .qr-panel{max-width:100%;min-width:0;width:100%;flex-direction:row;padding:20px}
   .qr-img-wrap img{width:100px;height:100px}
   .results-panel{width:100%}
+  .question{font-size:24px}
 }
 </style>
 </head>
@@ -107,13 +115,15 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);
   <!-- QR Panel (left) -->
   <div class="qr-panel hidden" id="qrPanel">
     <div class="qr-panel-title">Jetzt abstimmen</div>
-    <div class="qr-img-wrap"><div class="qr-loading" id="qrLoading"></div><img id="qrImg" src="" alt="QR Code" style="display:none"></div>
+    <div class="qr-img-wrap"><img id="qrImg" src="" alt="QR Code" style="display:none"></div>
     <div class="qr-cta">Scanne den Code<span>oder öffne den Link</span></div>
     <div class="qr-vote-url" id="qrUrl"></div>
   </div>
 
   <!-- Results Panel (right) -->
-  <div class="results-panel" id="app"><div class="loading">Wird geladen…</div></div>
+  <div class="results-panel" id="app">
+    <div class="loading">Wird geladen…</div>
+  </div>
 </div>
 
 <script type="module">
@@ -130,17 +140,15 @@ if (!pollId) { document.getElementById('app').innerHTML = '<div class="error">Ke
     if (qrRes.ok) {
       const qrData = await qrRes.json();
       const qrImg = document.getElementById('qrImg');
-      const qrLoading = document.getElementById('qrLoading');
       const qrUrl = document.getElementById('qrUrl');
       const qrPanel = document.getElementById('qrPanel');
 
       qrImg.src = qrData.qr;
       qrImg.style.display = 'block';
-      qrLoading.style.display = 'none';
       qrUrl.textContent = qrData.vote_url;
       qrPanel.classList.remove('hidden');
     }
-  } catch(e) { /* QR optional, don't break results */ }
+  } catch(e) { }
 })();
 
 // ─── Load results ───
@@ -175,7 +183,12 @@ function render() {
 
   document.getElementById('app').innerHTML =
     '<div class="topbar">'
-    + '<span class="poll-title">' + esc(poll.title) + '</span>'
+    + '<div class="brand-header">'
+    + '<img src="/assets/pollwave-logo.svg" alt="Pollwave" class="app-logo">'
+    + '<span class="logo-text">Pollwave</span>'
+    + '<div class="logo-divider"></div>'
+    + '<img src="/assets/Bechtle_Landscape_sRGB_Two_Tone.png" alt="Bechtle" class="company-logo">'
+    + '</div>'
     + '<span class="live-badge"><span class="live-dot"></span> Live</span>'
     + '</div>'
     + navBtns
@@ -184,12 +197,13 @@ function render() {
     + '<div class="vote-counter"><div class="vote-num" id="total">' + q.total_votes + '</div>'
     + '<div class="vote-label">Stimmen</div></div></div>'
     + '<div class="options" id="opts">' + q.results.map((r, i) =>
-        '<div class="option opt-' + i + '" id="opt-' + i + '">'
+        '<div class="option opt-' + (i % 6) + '" id="opt-' + i + '">' // Modulo for colors
         + '<div class="option-header"><span class="option-label">' + esc(r.label) + '</span>'
         + '<div class="option-stats"><span class="option-pct" id="pct-' + i + '">' + r.percentage + '%</span>'
         + '<span class="option-votes" id="cnt-' + i + '">' + r.votes + '</span></div></div>'
         + '<div class="bar-track"><div class="bar-fill" id="bar-' + i + '" style="width:' + r.percentage + '%"></div></div></div>'
-      ).join('') + '</div>';
+      ).join('') + '</div>'
+    + '<div class="footer-credit">Developed by Michael Schönburg</div>';
 
   document.querySelectorAll('.q-nav-btn').forEach(btn => {
     btn.onclick = () => { activeIdx = parseInt(btn.dataset.idx); render(); };
@@ -224,7 +238,7 @@ function recalc(qIdx, voteCounts) {
   }));
 }
 
-render();
+render(); // Initial render
 
 // ─── Realtime ───
 if (supabase) {

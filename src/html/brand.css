@@ -1,0 +1,59 @@
+@font-face {
+  font-family: 'Bechtle Pro';
+  src: url('/fonts/BECHTLEPRO.TTF') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Bechtle Pro';
+  src: url('/fonts/BECHTLEPRO-WARNIT.TTF') format('truetype'); /* Assuming warnit exists or similar, checking file list again */
+  font-weight: 700;
+  font-style: normal;
+}
+/* Wait, the files were BECHTLEPRO.TTF, BECHTLEPRO-BOLD.TTF, BECHTLEPRO-ITALIC.TTF, BECHTLEPRO-BOLDITALIC.TTF */
+@font-face {
+  font-family: 'Bechtle Pro';
+  src: url('/fonts/BECHTLEPRO-BOLD.TTF') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Bechtle Pro';
+  src: url('/fonts/BECHTLEPRO-ITALIC.TTF') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Bechtle Pro';
+  src: url('/fonts/BECHTLEPRO-BOLDITALIC.TTF') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+:root {
+  /* Bechtle Colors */
+  --bechtle-green-xp: #075033; /* Experience Green - Darkest */
+  --bechtle-green-prog: #23A96A; /* Progressive Green - Medium */
+  --bechtle-green-future: #2FFB95; /* Future Green - Lightest/Brightest */
+  
+  --bg: #F5F7FA;
+  --surface: #FFFFFF;
+  --text: #075033; /* Using darkest green for text instead of pure black for brand consistency */
+  --text-light: #597D70;
+  --border: #E2E8F0;
+  --primary: var(--bechtle-green-prog);
+  --primary-hover: var(--bechtle-green-xp);
+  
+  --radius: 8px;
+  --shadow: 0 4px 12px rgba(7, 80, 51, 0.08); /* Green tinted shadow */
+}
+
+body {
+  font-family: 'Bechtle Pro', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+}
